@@ -1,6 +1,8 @@
-# Cohere Transcribe 2 Nano on ARM64 Linux
+# Cohere Transcribe 2 Nano with CrispASR
 
-Run the 450M-parameter Nano model on the CPU with CrispASR v0.8.57 and Q8_0 GGUF weights. Setup needs `curl`, `tar`, `sha256sum`, `flock`, and `ffmpeg`. It downloads about 535 MB into `.runtime/` and checks the files against their published SHA-256 hashes.
+CrispASR v0.8.57 runs the 450M-parameter Nano model offline using Q8_0 GGUF weights. This project provides a CPU setup for ARM64 Linux and a Hexagon v81 NPU setup tested on the ASUS Zenbook A16.
+
+Setup needs `curl`, `tar`, `sha256sum`, `flock`, and `ffmpeg`. It downloads about 535 MB into `.runtime/` and checks the files against their published SHA-256 hashes.
 
 ## Run a sample
 
