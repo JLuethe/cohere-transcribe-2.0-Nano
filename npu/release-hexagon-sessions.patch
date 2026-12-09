@@ -1,0 +1,23 @@
+diff --git a/src/ggml-hexagon/ggml-hexagon.cpp b/src/ggml-hexagon/ggml-hexagon.cpp
+--- a/src/ggml-hexagon/ggml-hexagon.cpp
++++ b/src/ggml-hexagon/ggml-hexagon.cpp
+@@ -1238,6 +1238,7 @@ ggml_backend_hexagon_device_context::ggml_backend_hexagon_device_context(int dev
+ }
+
+ ggml_backend_hexagon_device_context::~ggml_backend_hexagon_device_context() {
++    sess.reset();
+     delete static_cast<ggml_backend_hexagon_buffer_type_context *>(buffer_type.context);
+     delete static_cast<ggml_backend_hexagon_buffer_type_context *>(host_buffer_type.context);
+     delete static_cast<ggml_backend_hexagon_buffer_type_context *>(fence_buffer_type.context);
+@@ -3847,7 +3848,10 @@ static void ggml_hexagon_init(ggml_backend_reg_t reg) {
+                 vec_to_str<uint32_t, 16>(opt_pmu_evt).c_str());
+     }
+
+-    reg->context = new ggml_hexagon_registry(reg);
++    // The registry is created after FastRPC is loaded. Destroy it first so
++    // the DSP sessions can stop their queues before FastRPC is unloaded.
++    static auto registry = std::make_unique<ggml_hexagon_registry>(reg);
++    reg->context = registry.get();
+ }
+
+ static const struct ggml_backend_reg_i ggml_backend_hexagon_reg_i = {
