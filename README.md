@@ -60,3 +60,7 @@ taskset -c 6-13 ./npu/transcribe.sh recording.wav en
 With no arguments, the command transcribes the bundled English sample. It defaults to eight CPU threads for the operations that fall back to CPU and checks that CrispASR selected `HTP0` before returning a transcript. CPU transcription remains available through `./transcribe.sh`.
 
 On the Zenbook, warm inference with eight threads on cores 6–13 took 118 ms on HTP0 and 233 ms on CPU for the article’s 10.56-second English demo audio. For the 10.02-second Arabic demo audio, it took 189 ms on HTP0 and 222 ms on CPU. The medians use six runs per mode after warmup, with both demo MP3s decoded to 16 kHz WAV. CPU and HTP0 produced identical text on both clips and the bundled 29.3-second sample. [Article and demo audio](https://kareemai.com/blog/snapdragon-x2-cohere-transcribe-2-lossless.html)
+
+## License
+
+The scripts, patch and notes in this repository are released under the [MIT License](LICENSE). The patch modifies the ggml Hexagon backend used by CrispASR, which is MIT licensed. The Cohere Transcribe model weights and the sample audio downloaded by the setup script are not included and keep their own licenses.
