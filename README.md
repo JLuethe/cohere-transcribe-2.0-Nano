@@ -25,7 +25,7 @@ On the Zenbook A16 (UX3607OA), setup prepares a separate runtime using CrispASRâ
 
 ## Hexagon NPU projection probe
 
-From the Zenbook desktop terminal, run `taskset -c 6-17 ./npu/probe.sh`. The probe uses the libraries, DSP firmware files, and FastRPC setup from the Qwen4 accelerator experiment. Set `NANO_HEXAGON_ROOT` if that setup lives outside `~/local-ai/qwen4-cpu/accel-research`. [Qwen4 accelerator bring-up](https://github.com/JLuethe/S16-Qwen4-35B-A3B/blob/master/accelerators/BRINGUP.md)
+From the Zenbook desktop terminal, run `taskset -c 6-17 ./npu/probe.sh`. The probe uses the libraries, DSP firmware files, and FastRPC setup from the Qwen4 accelerator experiment. Set `NANO_HEXAGON_ROOT` if that setup lives outside `~/local-ai/qwen4-cpu/accel-research`. [Qwen4 accelerator bring-up](https://github.com/JLuethe/A16-Qwen4-35B-A3B/blob/master/accelerators/BRINGUP.md)
 
 If the devices exist and the probe reports a permissions error, grant your login temporary access and retry:
 
