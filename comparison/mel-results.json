@@ -1,0 +1,34 @@
+{
+  "silence": {
+    "frames": 100,
+    "extra_masked_frames": 1,
+    "max_abs": 0.0,
+    "first": 0.0,
+    "last": 0.0,
+    "mean_abs": 0.0
+  },
+  "impulse": {
+    "frames": 100,
+    "extra_masked_frames": 1,
+    "max_abs": 1.9073486328125e-06,
+    "first": 1.9073486328125e-06,
+    "last": 1.0132789611816406e-06,
+    "mean_abs": 3.9894365500003914e-07
+  },
+  "tone": {
+    "frames": 100,
+    "extra_masked_frames": 1,
+    "max_abs": 1.9073486328125e-06,
+    "first": 1.9073486328125e-06,
+    "last": 1.430511474609375e-06,
+    "mean_abs": 4.54962417961724e-07
+  },
+  "stereo": {
+    "frames": 100,
+    "extra_masked_frames": 1,
+    "max_abs": 3.2782554626464844e-06,
+    "first": 1.9073486328125e-06,
+    "last": 2.86102294921875e-06,
+    "mean_abs": 4.4187757453073573e-07
+  }
+}

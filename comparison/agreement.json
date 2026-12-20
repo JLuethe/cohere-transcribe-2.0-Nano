@@ -1,0 +1,40 @@
+{
+  "ar": {
+    "cpu_unique": 1,
+    "cpu": {
+      "samples": 4,
+      "median_rtf": 0.199
+    },
+    "npu": {
+      "samples": 1,
+      "median_rtf": 0.028999999999999998
+    },
+    "raw": {
+      "word": 0.0,
+      "character": 0.0
+    },
+    "normalized": {
+      "word": 0.0,
+      "character": 0.0
+    }
+  },
+  "en": {
+    "cpu_unique": 1,
+    "cpu": {
+      "samples": 4,
+      "median_rtf": 0.10849056603773584
+    },
+    "npu": {
+      "samples": 1,
+      "median_rtf": 0.05377358490566037
+    },
+    "raw": {
+      "word": 0.0,
+      "character": 0.0
+    },
+    "normalized": {
+      "word": 0.0,
+      "character": 0.0
+    }
+  }
+}
