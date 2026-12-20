@@ -1,0 +1,36 @@
+{
+  "lang": "en",
+  "cut_s": 4.79,
+  "start_to_first_audio_s": 0.5792620689899195,
+  "runs": [
+    {
+      "clip": "whole",
+      "audio_s": 10.56,
+      "processing_s": 0.68
+    },
+    {
+      "clip": "left",
+      "audio_s": 4.79,
+      "processing_s": 0.3
+    },
+    {
+      "clip": "right",
+      "audio_s": 5.77,
+      "processing_s": 0.36
+    },
+    {
+      "clip": "whole",
+      "audio_s": 10.56,
+      "processing_s": 0.67
+    }
+  ],
+  "repeat_agreement": true,
+  "boundary_repeat": 0,
+  "stitched": {
+    "words": 19,
+    "distance": 1,
+    "substituted": 1,
+    "missing": 0,
+    "extra": 0
+  }
+}

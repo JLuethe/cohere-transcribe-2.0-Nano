@@ -1,0 +1,36 @@
+{
+  "lang": "ar",
+  "cut_s": 5.47,
+  "start_to_first_audio_s": 0.34058348400867544,
+  "runs": [
+    {
+      "clip": "whole",
+      "audio_s": 10.02,
+      "processing_s": 0.68
+    },
+    {
+      "clip": "left",
+      "audio_s": 5.47,
+      "processing_s": 0.38
+    },
+    {
+      "clip": "right",
+      "audio_s": 4.55,
+      "processing_s": 0.31
+    },
+    {
+      "clip": "whole",
+      "audio_s": 10.02,
+      "processing_s": 0.67
+    }
+  ],
+  "repeat_agreement": true,
+  "boundary_repeat": 0,
+  "stitched": {
+    "words": 19,
+    "distance": 2,
+    "substituted": 0,
+    "missing": 1,
+    "extra": 1
+  }
+}

@@ -29,3 +29,16 @@ LD_LIBRARY_PATH="$PWD/.runtime/crispasr-zenbook-a16" OPENBLAS_NUM_THREADS=1 pyth
 ## Stereo conversion
 
 After the frontend fixture run, use Python with NumPy to run resample.py. It inserts a sample dump into a temporary copy of the archived frontend before pre-emphasis. A float64 control averages the two channels and uses linear interpolation for upsampling or means of integer-bounded boxes for downsampling. All four sample counts matched. [Maximum absolute error](resample.json) was zero at 8 and 16 kHz and below 2e-8 at 44.1 and 48 kHz. This tests the specified arithmetic, including asymmetric channel values and odd lengths. It does not evaluate alias rejection.
+
+## Two-thread CPU boundary test
+
+The pinned CrispASR CPU runner transcribed each public clip intact, then its two halves independently, then the intact clip again. The cut is in the highest-energy 20 ms frame within half a second of the midpoint. This targets speech without assuming a word alignment. The intact outputs matched on both passes. The normalized whole recognition is the baseline for comparing the two concatenated transcripts. Edit ties favor fewer substitutions. Boundary repetition counts the longest exact word suffix matching the next prefix.
+
+| Clip | Cut | Substituted | Missing | Extra | Boundary repeat |
+|---|---:|---:|---:|---:|---:|
+| [English](boundary-en0.json) | 4.79 s | 1 | 0 | 0 | 0 |
+| [Arabic](boundary-ar0.json) | 5.47 s | 0 | 1 | 1 | 0 |
+
+Both references contained 19 normalized words. With --long the same process also transcribed four copies concatenated twice as two independent requests. [English](boundary-en1.json) took 2.74 and 2.72 seconds for each 42.24 seconds of audio. [Arabic](boundary-ar1.json) took 2.97 and 2.98 seconds per 40.08 seconds. Process launch to the first audio log was 0.341 and 0.343 seconds respectively, including model startup and reading the first input. Repeat clips are a duration control. No human accuracy or natural long-form speech claim follows.
+
+Run comparison/boundaries.py with a new local output directory and en or ar. Add --long after the short run succeeds. These runs used two threads pinned to cores 0 and 1 with the shared thermal guard. Keep recordings and transcripts local.
