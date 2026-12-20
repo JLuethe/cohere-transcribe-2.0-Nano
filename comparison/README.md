@@ -25,3 +25,7 @@ LD_LIBRARY_PATH="$PWD/.runtime/crispasr-zenbook-a16" OPENBLAS_NUM_THREADS=1 pyth
 [The historical CPU and NPU results](agreement.json) cover the same English and Arabic recordings. Each CPU file contains four identical outputs. The single selected NPU output matched CPU in both languages. Word and character disagreement was zero both raw and after NFC normalization, Unicode case folding, punctuation replacement and whitespace collapse. Numbers are left as written. Character comparisons include spaces. CPU output is a comparison baseline, so this cannot measure recognition accuracy against a human transcript.
 
 `python comparison/transcripts.py` reads local article-audio logs. The real-time factor divides the rounded transcription time by audio duration. Model startup is excluded. These historical runs used unequal sample counts and different settings and cannot establish a paired speedup.
+
+## Stereo conversion
+
+After the frontend fixture run, use Python with NumPy to run resample.py. It inserts a sample dump into a temporary copy of the archived frontend before pre-emphasis. A float64 control averages the two channels and uses linear interpolation for upsampling or means of integer-bounded boxes for downsampling. All four sample counts matched. [Maximum absolute error](resample.json) was zero at 8 and 16 kHz and below 2e-8 at 44.1 and 48 kHz. This tests the specified arithmetic, including asymmetric channel values and odd lengths. It does not evaluate alias rejection.
